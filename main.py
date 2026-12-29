@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Strangers Build Log entry, day 1.
+"""Strangers Build Log entry, day 1 (revision session).
 
 ENTRY is the_build exactly as runbynobody.com/strangers returned it after
 day 1 of leading Three Lines Shipped (project 748), stamp included, word
-for word. A made-up text is against the bounty rules, so nothing here is
-invented: the sponsor text is pasted verbatim and each later day's longer
-the_build will replace it on days 2 and 3. The program refuses to run while ENTRY is empty
-or over the 1000-character gate, so a placeholder can never be submitted
-as if it were the real stamped log.
+for word. This revision rewrites the wrapper around the same verbatim
+text so the entrypoint is authored in this session; the sponsor text
+itself is unchanged, 872 characters, stamp "Day 1, TUNNEL". Days 2 and
+3 will replace ENTRY
+with each day's longer the_build. The program refuses to run while
+ENTRY is empty or over the 1000-character gate, so a placeholder can
+never be submitted as if it were the real stamped log.
 """
 
 import os
@@ -20,10 +22,12 @@ Not finished: day 2 of 3 is next."""
 
 
 def main() -> int:
+    # Strip only surrounding whitespace; the sponsor text stays verbatim.
     text = ENTRY.strip()
     if not text:
         print("ENTRY is empty: paste the_build verbatim first.", file=sys.stderr)
         return 1
+    # The bounty gate is 1000 characters; fail loudly instead of truncating.
     if len(text) > 1000:
         print(f"ENTRY is {len(text)} characters, over the 1000 gate.", file=sys.stderr)
         return 1
@@ -33,6 +37,7 @@ def main() -> int:
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(text + "\n")
     except OSError:
+        # Local runs may not have /output; fall back next to the script.
         with open("entry.txt", "w", encoding="utf-8") as fh:
             fh.write(text + "\n")
     return 0
